@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Taller de Motos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h1 class="mb-4">🏍️ Mi Garaje Virtual</h1>
+
+    <div th:each="moto : ${motos}" class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h2 th:text="${'Matrícula: ' + moto.matricula}" class="mb-0"></h2>
+            <div>
+                <button type="button" class="btn btn-outline-info btn-sm me-2" data-bs-toggle="modal" th:data-bs-target="'#modal' + ${moto.matricula}">
+                    <i class="bi bi-info-circle"></i> Ver Detalles
+                </button>
+                <a th:href="@{'/nuevo-mantenimiento/' + ${moto.matricula}}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg"></i> Añadir Mantenimiento
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row text-center mb-3">
+                <div class="col">
+                    <small class="text-muted d-block">KILOMETRAJE</small>
+                    <strong th:text="${moto.kilometraje + ' km'}"></strong>
+                </div>
+                <div class="col">
+                    <small class="text-muted d-block">PRÓXIMA ITV</small>
+                    <strong th:text="${moto.fechaItv}"></strong>
+                </div>
+            </div>
+
+            <h4 class="mt-4 border-bottom pb-2">Historial de Mantenimientos</h4>
+            <table class="table table-hover mt-2">
+                <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="m : ${moto.mantenimientos}">
+                    <td th:text="${m.nombre}"></td>
+                    <td th:text="${m.fecha}"></td>
+                    <td>
+                        <span th:if="${m.realizado}" class="badge bg-success">Hecho</span>
+                        <span th:unless="${m.realizado}" class="badge bg-warning text-dark">Pendiente</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="modal fade" th:id="'modal' + ${moto.matricula}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-info text-white">
+                        <h5 class="modal-title font-monospace">📋 Ficha Técnica: <span th:text="${moto.matricula}"></span></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h6 class="text-primary border-bottom pb-1">Datos del Vehículo</h6>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Nº Bastidor:</span> <strong th:text="${moto.bastidor}"></strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Matriculación:</span> <strong th:text="${moto.fechaMatriculacion}"></strong>
+                            </li>
+                        </ul>
+
+                        <h6 class="text-primary border-bottom pb-1">Información del Seguro</h6>
+                        <div th:if="${moto.seguro != null}" class="bg-light p-3 rounded border">
+                            <p class="mb-1"><strong>Póliza:</strong> <span th:text="${moto.seguro.numeroPoliza}"></span></p>
+                            <p class="mb-1"><strong>Compañía/Precio:</strong> <span th:text="${moto.seguro.precio + ' €'}"></span></p>
+                            <p class="mb-0 text-danger"><strong>Vence el:</strong> <span th:text="${moto.seguro.fechaRenovacion}"></span></p>
+                        </div>
+                        <div th:unless="${moto.seguro != null}" class="alert alert-warning py-2">
+                            No hay datos del seguro registrados.
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

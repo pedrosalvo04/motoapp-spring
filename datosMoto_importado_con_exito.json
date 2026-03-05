@@ -1,0 +1,92 @@
+{
+  "kilometraje": 40500,
+  "matricula": "8063 JPF",
+  "bastidor": "JS1CX1236H0101314",
+  "fechaMatriculacion": "2016-05-27",
+  "fechaItv": "2027-09-29",
+  "seguro": {
+    "precio": 390,
+    "numeroPoliza": "MO02 2025/5497437",
+    "fechaRenovacion": "2026-06-28"
+  },
+  "mantenimientosProgramados": [
+    {
+      "nombre": "cambiar liquido de frenos",
+      "fecha": "2027-04-01",
+      "tipo": "Chorrada",
+      "kilometraje": 600000,
+      "coste": 20.0,
+      "observaciones": ""
+    },
+    {
+      "nombre": "cambio de aceite y filtro",
+      "fecha": "2026-06-25",
+      "tipo": "Chorrada",
+      "kilometraje": 48900,
+      "coste": 30.0,
+      "observaciones": ""
+    },
+    {
+      "nombre": "cambio filtro de aire",
+      "fecha": "2029-02-05",
+      "tipo": "Chorrada",
+      "kilometraje": 58000,
+      "coste": 15.0,
+      "observaciones": ""
+    },
+    {
+      "nombre": "cambio bujias",
+      "fecha": "2028-02-05",
+      "tipo": "Importante",
+      "kilometraje": 52000,
+      "coste": 40.0,
+      "observaciones": ""
+    },
+    {
+      "nombre": "reglaje de válvulas",
+      "tipo": "Importante",
+      "kilometraje": 80000,
+      "coste": 20.0,
+      "observaciones": ""
+    }
+  ],
+  "historialMantenimiento": [
+    {
+      "nombre": "cambio de aceite y filtro",
+      "fecha": "2024-05-23",
+      "tipo": "Importante",
+      "kilometraje": 33000,
+      "coste": 35.0,
+      "observaciones": ""
+    },
+    {
+      "nombre": "cambio líquido de frenos",
+      "fecha": "2024-06-15",
+      "tipo": "Chorrada",
+      "kilometraje": 35000,
+      "coste": 20.0,
+      "observaciones": ""
+    },
+    {
+      "nombre": "cambio bujias",
+      "tipo": "Importante",
+      "kilometraje": 42000,
+      "coste": 60.0,
+      "observaciones": "60 si las cambio yo"
+    },
+    {
+      "nombre": "cambio filtro de aire",
+      "tipo": "Importante",
+      "kilometraje": 48000,
+      "coste": 25.0,
+      "observaciones": ""
+    },
+    {
+      "nombre": "reglaje valvulas",
+      "tipo": "Importante",
+      "kilometraje": 48000,
+      "coste": 400.0,
+      "observaciones": ""
+    }
+  ]
+}

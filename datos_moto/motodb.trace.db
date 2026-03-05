@@ -1,0 +1,16 @@
+2026-03-05 19:48:36.581363+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "[*]FECHA_ITV"
+Syntax error in SQL statement "[*]FECHA_ITV"; SQL statement:
+FECHA_ITV [42000-240]
+2026-03-05 19:48:43.134729+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "[*]MOTO"; se esperaba "MERGE"
+Syntax error in SQL statement "[*]MOTO"; expected "MERGE"; SQL statement:
+MOTO [42001-240]
+2026-03-05 19:48:49.632252+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "[*]MOTO"; se esperaba "MERGE"
+Syntax error in SQL statement "[*]MOTO"; expected "MERGE"; SQL statement:
+MOTO [42001-240]
+2026-03-05 19:49:12.615615+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "[*]MOTO SEGURO_MOTO"; se esperaba "MERGE"
+Syntax error in SQL statement "[*]MOTO SEGURO_MOTO"; expected "MERGE"; SQL statement:
+MOTO SEGURO_MOTO [42001-240]
